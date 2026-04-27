@@ -195,7 +195,20 @@ doSwap:
         # }
 
         # TODO: fill in the assembly code here:
-
+	
+	la $t0, myArray
+	add $t1, $t0, 4
+	add $t2, $t0, 44
+while:
+	bge $t0, $t2, doSwapWhileEnd
+	lw $t3, 0($t0)
+	lw $t4, 0($t1)
+	sw $t4, 0($t0)
+	sw $t3, 0($t1)
+	add $t0, $t0, 8
+	add $t1, $t1, 8
+	j while
+doSwapWhileEnd:
 
 finished:
         # do ___NOT___ remove this last line
